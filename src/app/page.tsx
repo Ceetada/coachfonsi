@@ -47,7 +47,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-header" data-reveal="text">
               <h2 id="testimonials-title">Inside a Coaching Check-in</h2>
-              <p className="lede">Illustrative chats about food, workouts, and getting back on track.</p>
+              <p className="lede">WhatsApp check-ins from Coach Fonsi’s clients. Select a screenshot to enlarge it.</p>
             </div>
             <TestimonialCarousel items={testimonials} />
           </div>
