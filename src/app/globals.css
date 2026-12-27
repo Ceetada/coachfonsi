@@ -289,6 +289,7 @@ figcaption { padding-top: .55rem; color: var(--muted); font-size: .86rem; font-w
 .contact-field h2 { max-width: 12ch; }
 .contact-field .button { margin-top: 1.45rem; }
 .contact-frame { aspect-ratio: 4 / 3.7; background: var(--surface-accent); border-radius: var(--curve); }
+.contact-frame.media-contain { background: var(--page); }
 .site-footer { --footer-inset: clamp(.25rem, 2.1vw, 1.8rem); padding-bottom: 1.5rem; }
 .site-footer:has(.floating-contact) { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
 .footer-panel { container-type: inline-size; }

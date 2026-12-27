@@ -37,7 +37,7 @@ export const media: {
   aboutPortrait: ImageAsset | null;
   beforePortrait: ImageAsset | null;
   afterPortrait: ImageAsset | null;
-  finalPortrait: ImageAsset | null;
+  finalVideo: VideoAsset;
   clientTransformations: Transformation[];
 } = {
   heroPortrait: null,
@@ -61,7 +61,14 @@ export const media: {
     alt: "Coach Fonsi in a pink shirt and headphones beside a tree",
     position: "50% 100%",
   },
-  finalPortrait: null,
+  finalVideo: {
+    sources: [{ src: "/media/coach/fonsi-contact.mp4", type: "video/mp4" }],
+    label: "Fitness journey and workout montage",
+    poster: {
+      src: "/media/coach/fonsi-contact-poster.webp",
+      alt: "Coach Fonsi taking a mirror selfie",
+    },
+  },
   clientTransformations: [
     {
       id: "client-01",
