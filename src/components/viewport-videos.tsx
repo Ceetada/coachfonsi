@@ -8,14 +8,10 @@ export function ViewportVideos() {
     const loaded = new WeakSet<HTMLVideoElement>();
 
     function play(video: HTMLVideoElement) {
-      const fallback = video.parentElement?.querySelector<HTMLButtonElement>(".video-play-fallback");
       video.defaultMuted = true;
       video.muted = true;
-      video.play().then(() => {
-        if (fallback) fallback.hidden = true;
-      }).catch((error: DOMException) => {
-        if (fallback && visible.has(video) && error.name === "NotAllowedError") fallback.hidden = false;
-      });
+      // Some browsers can block playback until the visitor interacts with the page.
+      void video.play().catch(() => {});
     }
 
     const observer = new IntersectionObserver((entries) => {
@@ -23,7 +19,6 @@ export function ViewportVideos() {
         const video = target as HTMLVideoElement;
         if (!isIntersecting) {
           visible.delete(video);
-          if (loaded.has(video)) video.pause();
           continue;
         }
 
@@ -48,19 +43,14 @@ export function ViewportVideos() {
       }
     }
 
-    const cleanup = [...document.querySelectorAll<HTMLVideoElement>("video[data-loop-video]")].map((video) => {
-      const fallback = video.parentElement?.querySelector<HTMLButtonElement>(".video-play-fallback");
-      const start = () => play(video);
-      fallback?.addEventListener("click", start);
-      observer.observe(video);
-      return () => fallback?.removeEventListener("click", start);
-    });
+    for (const video of document.querySelectorAll("video[data-loop-video]")) observer.observe(video);
     document.addEventListener("visibilitychange", resumeVisible);
+    document.addEventListener("click", resumeVisible);
     window.addEventListener("pageshow", resumeVisible);
     return () => {
       observer.disconnect();
-      for (const remove of cleanup) remove();
       document.removeEventListener("visibilitychange", resumeVisible);
+      document.removeEventListener("click", resumeVisible);
       window.removeEventListener("pageshow", resumeVisible);
     };
   }, []);
