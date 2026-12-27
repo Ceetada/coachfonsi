@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   robots: { index: canIndex, follow: canIndex },
   icons: {
     icon: [
-      { url: "/brand/favicon.ico?v=fonsi-avatar", sizes: "any" },
-      { url: "/brand/icon-16.png?v=fonsi-avatar", sizes: "16x16", type: "image/png" },
-      { url: "/brand/icon-32.png?v=fonsi-avatar", sizes: "32x32", type: "image/png" },
+      { url: "/brand/favicon.ico?v=fonsi-dark", sizes: "any" },
+      { url: "/brand/icon-16.png?v=fonsi-dark", sizes: "16x16", type: "image/png" },
+      { url: "/brand/icon-32.png?v=fonsi-dark", sizes: "32x32", type: "image/png" },
     ],
     apple: [{ url: "/brand/apple-touch-icon.png?v=fonsi-avatar", sizes: "180x180" }],
   },
