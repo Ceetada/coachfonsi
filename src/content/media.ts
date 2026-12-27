@@ -62,10 +62,10 @@ export const media: {
     position: "50% 100%",
   },
   finalVideo: {
-    sources: [{ src: "/media/coach/fonsi-contact.mp4", type: "video/mp4" }],
+    sources: [{ src: "/media/coach/fonsi-contact-v2.mp4", type: "video/mp4" }],
     label: "Fitness journey and workout montage",
     poster: {
-      src: "/media/coach/fonsi-contact-poster.webp",
+      src: "/media/coach/fonsi-contact-v2-poster.webp",
       alt: "Coach Fonsi taking a mirror selfie",
     },
   },

@@ -7,6 +7,7 @@ import { DigitalGuides } from "@/components/digital-guides";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ScrollEntrances } from "@/components/scroll-entrances";
+import { ViewportVideos } from "@/components/viewport-videos";
 import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { plans } from "@/content/plans";
 import { site } from "@/content/site";
@@ -39,6 +40,7 @@ export default function Home() {
       <Header chat={chat} />
       <main id="main-content" tabIndex={-1}>
         <ScrollEntrances />
+        <ViewportVideos />
         <Hero chat={chat} />
         <CoachIntroduction />
         <PersonalTransformation />

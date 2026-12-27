@@ -79,7 +79,7 @@ export function FinalContact({ chat, email }: { chat: string | null; email: stri
           <p className="lede">{site.closing.description}</p>
           <ContactLink href={chat ?? email} fallback={null} className="button-primary">{chat || !email ? "Contact me on WhatsApp" : "Email Coach Fonsi"}</ContactLink>
         </div>
-        <MediaFrame className="contact-frame" asset={media.finalVideo} contain autoplayLoop />
+        <MediaFrame className="contact-frame" asset={media.finalVideo} contain autoplayLoop allowPlayFallback />
       </div>
     </section>
   );
