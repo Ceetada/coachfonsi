@@ -8,6 +8,7 @@ export type VideoAsset = {
   sources: { src: `/media/${string}`; type: "video/mp4" | "video/webm" }[];
   label: string;
   poster?: ImageAsset;
+  loopImage?: `/media/${string}.webp`;
   captions?: `/media/${string}`;
 };
 
@@ -16,6 +17,7 @@ export type MediaAsset = ImageAsset | VideoAsset;
 export type HeroVideoAsset = {
   src: `/media/${string}.mp4`;
   poster: `/media/${string}`;
+  loopImage: `/media/${string}.webp`;
   position?: string;
 };
 
@@ -44,6 +46,7 @@ export const media: {
   heroVideo: {
     src: "/media/coach/fonsi-hero.mp4",
     poster: "/media/coach/fonsi-hero-poster.webp",
+    loopImage: "/media/coach/fonsi-hero-loop.webp",
     position: "50% 68%",
   },
   aboutPortrait: {
@@ -62,10 +65,11 @@ export const media: {
     position: "50% 100%",
   },
   finalVideo: {
-    sources: [{ src: "/media/coach/fonsi-contact-v2.mp4", type: "video/mp4" }],
+    sources: [{ src: "/media/coach/fonsi-contact-v3.mp4", type: "video/mp4" }],
+    loopImage: "/media/coach/fonsi-contact-loop.webp",
     label: "Fitness journey and workout montage",
     poster: {
-      src: "/media/coach/fonsi-contact-v2-poster.webp",
+      src: "/media/coach/fonsi-contact-v3-poster.webp",
       alt: "Coach Fonsi taking a mirror selfie",
     },
   },

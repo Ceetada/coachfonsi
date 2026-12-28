@@ -29,11 +29,15 @@ export function MediaFrame({
           poster={autoplayLoop ? undefined : asset.poster?.src}
           data-loop-video={autoplayLoop ? "" : undefined}
           data-video-poster={autoplayLoop ? asset.poster?.src : undefined}
+          data-loop-image={autoplayLoop ? asset.loopImage : undefined}
         >
           {asset.sources.map(({ src, type }) => <source key={src} type={type} src={autoplayLoop ? undefined : src} data-video-src={autoplayLoop ? src : undefined} />)}
           {asset.captions ? <track kind="captions" label="English" srcLang="en" src={asset.captions} /> : null}
           Your browser cannot play this video.
         </video>
+        {autoplayLoop && asset.loopImage && asset.poster ? (
+          <Image src={asset.poster.src} alt={asset.label} fill unoptimized className="loop-cover" data-loop-cover />
+        ) : null}
       </div>
     );
   }

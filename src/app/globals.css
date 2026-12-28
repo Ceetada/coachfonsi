@@ -131,17 +131,21 @@ a.button-primary:hover { background: var(--accent-hover); }
 .media-frame video { display: block; position: absolute; inset: 0; }
 .media-contain img, .media-contain video { object-fit: contain; }
 .media-frame video[autoplay]::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.media-frame video[data-loop-video] { pointer-events: none; }
+.media-frame video[data-loop-fallback-active] { visibility: hidden; }
+.media-frame .loop-cover { z-index: 1; background: inherit; pointer-events: none; }
+.media-frame .loop-cover[hidden] { display: none; }
 .media-empty { border: 1px solid var(--line); }
 .hero-frame { aspect-ratio: 4 / 4.55; background: var(--surface); border-radius: var(--curve); }
 .hero-video { isolation: isolate; }
-.hero-video video { filter: grayscale(1); }
-.hero-video::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #000; opacity: .55; }
+.hero-video :is(video, .loop-cover) { filter: grayscale(1); }
+.hero-video::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #000; opacity: .55; }
 @media (hover: hover) and (pointer: fine) {
   .hero-video:hover::after { opacity: .14; }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-video video { transition: transform 320ms var(--ease-out); }
+    .hero-video :is(video, .loop-cover) { transition: transform 320ms var(--ease-out); }
     .hero-video::after { transition: opacity 320ms ease; }
-    .hero-video:hover video { transform: scale(1.07); }
+    .hero-video:hover :is(video, .loop-cover) { transform: scale(1.07); }
   }
 }
 .about-field { padding-bottom: calc(var(--section) * .52); border-top: 1px solid var(--line); }
