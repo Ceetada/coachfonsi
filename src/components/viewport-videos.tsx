@@ -7,11 +7,13 @@ export function ViewportVideos() {
     const visible = new Set<HTMLVideoElement>();
     const loaded = new WeakSet<HTMLVideoElement>();
     const videos = [...document.querySelectorAll<HTMLVideoElement>("video[data-loop-video]")];
+    const progress = new Map<HTMLVideoElement, { time: number; since: number }>();
 
     function showLoopImage(video: HTMLVideoElement) {
       const image = video.parentElement?.querySelector<HTMLImageElement>("[data-loop-cover]");
       const url = video.dataset.loopImage;
       if (!image || !url || video.hasAttribute("data-loop-fallback-active")) return;
+      progress.delete(video);
       image.src = url;
       image.hidden = false;
       video.setAttribute("data-loop-fallback-active", "");
@@ -32,6 +34,7 @@ export function ViewportVideos() {
         const video = target as HTMLVideoElement;
         if (!isIntersecting) {
           visible.delete(video);
+          progress.delete(video);
           continue;
         }
 
@@ -51,11 +54,28 @@ export function ViewportVideos() {
     }, { threshold: .05 });
 
     function resumeVisible() {
-      if (document.hidden) return;
+      if (document.hidden) {
+        progress.clear();
+        return;
+      }
       for (const video of visible) {
         if (video.paused) play(video);
       }
     }
+
+    const watchPlayback = window.setInterval(() => {
+      if (document.hidden) return;
+      const now = performance.now();
+      for (const video of visible) {
+        if (!video.dataset.loopImage || video.hasAttribute("data-loop-fallback-active")) continue;
+        const previous = progress.get(video);
+        if (!previous || Math.abs(previous.time - video.currentTime) > .05) {
+          progress.set(video, { time: video.currentTime, since: now });
+        } else if (now - previous.since >= 3500) {
+          showLoopImage(video);
+        }
+      }
+    }, 1000);
 
     const cleanup = videos.map((video) => {
       const cover = video.parentElement?.querySelector<HTMLImageElement>("[data-loop-cover]");
@@ -98,12 +118,14 @@ export function ViewportVideos() {
         video.removeEventListener("ended", onPause);
         video.removeEventListener("error", onError);
       };
+
     });
     document.addEventListener("visibilitychange", resumeVisible);
     document.addEventListener("click", resumeVisible);
     window.addEventListener("pageshow", resumeVisible);
     return () => {
       observer.disconnect();
+      window.clearInterval(watchPlayback);
       for (const removeListeners of cleanup) removeListeners();
       document.removeEventListener("visibilitychange", resumeVisible);
       document.removeEventListener("click", resumeVisible);
